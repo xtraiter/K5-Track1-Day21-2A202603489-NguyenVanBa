@@ -86,8 +86,8 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
+- Họ và tên: Nguyễn Văn Ba
+- Mã học viên: 2A202603489
 - Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
 - Công cụ và model dùng cho Chat App v1 và v2: Claude Code, subagent mới cho mỗi lần chạy, model Claude Opus 5.5 (không dùng tool, không thấy ground truth); Giám khảo cùng model, phiên riêng
 
