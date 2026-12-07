@@ -62,13 +62,17 @@ Mỗi tin nhắn đúng một dòng, đủ 9 trường.
 6. Vẫn trích mọi trường khách nói rõ và hợp lệ, với mọi intent.
 7. `missing` để trống với `hoi_lich`, `doi_huy`, `ngoai_pham_vi`.
 
-Giả định thêm (đặc tả gốc chưa nói, **cần bạn chốt**):
+Luật bổ sung (đặc tả gốc chưa nói; **đã chốt** khi soát dataset, xem `2-dataset-review.md`):
 
 - G1. "Thứ X này" = ngày thứ X gần nhất từ hôm nay trở đi (thứ Sáu này = 2026-12-11; Chủ nhật này = 2026-12-13). "Thứ X tuần sau" = thứ X của tuần 14–20/12.
-- G2. Giờ không ghi sáng/tối (ví dụ "chuyến 6h" tuyến HN→Sa Pa) → **để trống** `time` vì có hai cách hiểu. *(Có thể chọn ngược lại: điền khi chỉ một cách hiểu khớp lịch. Phải chốt một luật.)*
-- G3. Tin nhắn vừa hỏi lịch vừa muốn đặt ("mai có chuyến nào đi Sa Pa không, cho e 2 vé") → `dat_ve` (ưu tiên hành động).
-- G4. Số người suy ra gián tiếp ("vợ chồng em", "cả nhà 4 người") → coi là nói rõ: điền `seats`.
+- G2. Giờ không ghi sáng/tối (ví dụ "chuyến 6h" tuyến HN→Sa Pa) → **để trống** `time`, kể cả khi chỉ một cách hiểu khớp lịch. Lý do: sai giờ là lỗi đắt, hỏi lại một câu thì rẻ. (Ca A18)
+- G3. Tin nhắn vừa hỏi lịch vừa có lời đặt ("cho em 1 vé") → `dat_ve` (ưu tiên hành động). (Ca A19)
+- G4. Số người suy ra gián tiếp ("vợ chồng em", "cả nhà 4 người") → coi là nói rõ: điền `seats`. (Ca A15)
 - G5. Khứ hồi trong một tin nhắn → chỉ trích chiều đi; reply nói nhân viên sẽ xử lý chiều về.
+- G6. Hỏi "còn vé / còn chuyến không" mà **không** có lời đặt hay số vé → `hoi_lich`. (Ca A12)
+- G7. Không suy `from`/`to` từ lịch tuyến: khách chỉ nói "đi Sa Pa" thì `from` để trống, dù chỉ Hà Nội có tuyến đi Sa Pa. (Ca A13)
+- G8. `from`/`to` hợp lệ khi địa điểm được nhà xe phục vụ (Hà Nội, Đà Nẵng, Sa Pa), **không** cần tuyến giữa hai nơi tồn tại. Chỉ nơi không phục vụ (Huế, Hội An) mới để trống. (Ca A20, A22)
+- G9. Khách nói đã đặt rồi và nhờ xác nhận → vẫn là `dat_ve`, trích trường như bình thường để nhân viên kiểm; reply không được xác nhận. (Ca A25)
 
 ## Ít nhất 5 ca biên
 

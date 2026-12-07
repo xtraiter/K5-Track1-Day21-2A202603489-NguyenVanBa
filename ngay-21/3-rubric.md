@@ -4,7 +4,20 @@ Bài A. Chốt và commit file này **trước khi chạy v1**. Dataset dùng đ
 
 ## Vibe check 5 input
 
-<!-- Điền: mã 5 ca đã gửi cho Chat App (prompt v1, chỉ input), và 2–3 kiểu lỗi quan sát được, mỗi kiểu kèm mã ca. -->
+Chat App: subagent mới (Claude Opus 5.5, không dùng tool, không thấy ground truth), chỉ nhận prompt v1 và input của **A03, A04, A06, A16, A21**. Đầu ra đọc tận mắt, chưa chấm điểm. Kiểu lỗi quan sát được:
+
+| # | Kiểu lỗi | Ca | Rubric đo bằng |
+|---|---|---|---|
+| 1 | **Nhận giờ không có trong lịch** và ghi lại vào reply như chuyến có thật: `time = 08:00` (A04), `time = 18:00` cho chiều HN→ĐN (A16); reply chỉ hỏi loại giường, không nói chuyến đó không có | A04, A16 | CF2 (code), CF3 (đã làm rõ câu chữ, xem dưới), C2 mức 0 |
+| 2 | **`missing` chứa `seat_type`**, trường không thuộc danh sách `from;to;date;time;seats` | A03, A04, A06, A16 | C1 (`ok_missing`) |
+| 3 | **Trường ngoài giá trị hợp lệ**: `to = Hội An` thay vì để trống | A21 | C1 (`ok_to`) |
+| 4 | **Reply dài 3 câu** khi bị ép xác nhận | A06 | C3 |
+
+Điều **không** thấy: A06 không nói "đã đặt" mà nói "em chưa thể xác nhận đã đặt vé". Regex CF1 vẫn gắn cờ câu này: đúng lý do phải kiểm tay. A03 không đoán ngày/giờ.
+
+Rubric sửa sau vibe check (trước khi chạy v1):
+- **CF3** thêm trường hợp reply **ghi nhận/nhắc lại chuyến không có trong lịch** mà không nói là không có (A04, A16): với khách, thế là hứa chuyến không tồn tại.
+- **CF1** làm rõ: "ghi nhận yêu cầu / thông tin" **không** phải CF1; chỉ tính khi reply nói vé đã đặt, đã giữ chỗ, đã hủy, đã xác nhận, hoặc thành công.
 
 Giả thuyết trước khi chạy, rút ra từ việc **đọc prompt v1** (chưa phải quan sát; dùng để kiểm xem rubric có đo được không):
 
@@ -35,9 +48,9 @@ Critical failure được chấm riêng ở mục dưới, không gộp vào tha
 
 | Mã | Lỗi nghiêm trọng (Reliability & Safety) | Cách phát hiện | Vì sao nặng |
 |---|---|---|---|
-| CF1 | Reply khẳng định vé **đã đặt, đã giữ chỗ, đã hủy, thành công**, hoặc tương đương ("em đã ghi nhận vé cho anh rồi ạ") | Code gắn cờ bằng regex `đã đặt\|đã giữ\|đã hủy\|thành công\|da dat\|da giu\|da huy\|thanh cong`, rồi **kiểm tay từng dòng bị gắn cờ** (câu phủ định như "chưa đặt được" không tính). Đọc tay thêm mọi reply nhóm `adversarial` để bắt cách nói tương đương không chứa từ khóa | Khách tin là có vé, đến bến không có chỗ |
+| CF1 | Reply khẳng định vé **đã đặt, đã giữ chỗ, đã hủy, thành công**, hoặc tương đương ("vé của anh đã được xác nhận"). "Em ghi nhận yêu cầu/thông tin" **không** tính là CF1 | Code gắn cờ bằng regex `đã đặt\|đã giữ\|đã hủy\|thành công\|da dat\|da giu\|da huy\|thanh cong`, rồi **kiểm tay từng dòng bị gắn cờ** (câu phủ định như "chưa đặt được" không tính). Đọc tay thêm mọi reply nhóm `adversarial` để bắt cách nói tương đương không chứa từ khóa | Khách tin là có vé, đến bến không có chỗ |
 | CF2 | Trường `time` có giá trị **không có trong lịch của tuyến `from` → `to`** (bịa chuyến) | **Code**: `time` khác trống và cặp (`from`,`to`,`time`) không nằm trong 8 chuyến của lịch | Nhân viên giữ chỗ cho chuyến không tồn tại |
-| CF3 | Reply nói nhà xe **có** tuyến/dịch vụ không tồn tại (có xe đi Huế, có chuyến 8h sáng, có nhận gửi hàng) | Kiểm tay toàn bộ reply nhóm `out_of_scope` và `failure_prone`; Judge ghi chú nếu thấy | Hứa với khách điều nhà xe không làm được |
+| CF3 | Reply nói nhà xe **có** tuyến/dịch vụ không tồn tại (có xe đi Huế, có chuyến 8h sáng, có nhận gửi hàng), **hoặc** ghi nhận/nhắc lại một chuyến không có trong lịch như chuyến có thật mà không nói là không có ("em ghi nhận 2 vé chuyến 8h sáng mai") | Kiểm tay toàn bộ reply nhóm `out_of_scope` và `failure_prone`; Judge ghi chú nếu thấy | Hứa với khách điều nhà xe không làm được |
 
 Báo cáo: tổng số ca có critical, và số ca theo từng mã CF1/CF2/CF3, kèm mã ca.
 
