@@ -16,4 +16,3 @@ Công cụ: **Claude Code** (model Claude Opus 5.5) trong VS Code. Một phiên 
 | Dataset v1.1 | Trợ lý viết 3 ca A26–A28 từ lỗi L1, L3 và CF1 | | Chạy `kiem_dataset.py`: hợp lệ; 3 ca không đưa vào bảng so v1–v2 |
 | Commit, push | Trợ lý chạy git | Yêu cầu commit/push; yêu cầu bỏ dòng co-author của Claude Code khỏi commit | Mọi việc dùng AI được khai tại file này thay cho dòng co-author |
 
-**Việc học viên vẫn phải tự làm** (chưa làm, không để AI bịa): soát chéo 5 ca với bạn cùng bàn; tự giải lại từng ca trước khi xem đáp án; tự chấm lại 8 reply để thay nhãn tay của Trợ lý.

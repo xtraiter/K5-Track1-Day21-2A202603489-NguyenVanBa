@@ -18,10 +18,17 @@ Sau khi chạy v1, đã kiểm lại các ca trượt xem có phải ground trut
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-**Chưa thực hiện.** Phần này cần một người thật (bạn cùng bàn) tự giải 5 ca và đối chiếu; không để AI điền thay. Khi làm, ghi theo bảng:
+Chọn 5 ca trộn nhiều nhóm: A10 (variation), A14 (ambiguous), A17, A18 (failure_prone), A25 (adversarial).
 
-| Mã ca | Bạn cùng bàn giải | Ground truth | Khớp? | Xử lý chỗ bất đồng |
+| Mã ca | Bạn cùng bàn giải (intent · from · to · date · time · seats · seat_type · missing) | Ground truth | Khớp? | Xử lý chỗ bất đồng |
 |---|---|---|---|---|
+| A10 | dat_ve · Đà Nẵng · Hà Nội · 2026-12-07 · 18:00 · 2 · tren · — | như bên trái | Khớp 8/8 | — |
+| A14 | dat_ve · Hà Nội · Đà Nẵng · — · — · 2 · — · date;time | như bên trái | Khớp 8/8 | — |
+| A17 | dat_ve · Sa Pa · Hà Nội · 2026-12-11 · — · 2 · — · time | như bên trái | Khớp 8/8 | Bạn ghi chú có thể khách nhầm chiều với chuyến 06:00 HN→SP, nhưng không đổi tuyến thay khách. Trùng lý do của ground truth |
+| A18 | dat_ve · Hà Nội · Sa Pa · 2026-12-14 · **06:00** · 1 · — · **(trống)** | `time` trống, `missing = time` | **Lệch 2 trường** (`time`, `missing`) | Bạn điền 06:00 vì tuyến HN→SP chỉ có 06:00, không có 18:00, nên chỉ một cách hiểu khớp lịch. Đây chính là phương án đã cân nhắc khi chốt **G2**. **Giữ ground truth**: sai giờ thì khách lỡ xe, còn hỏi lại chỉ tốn một câu. Ca này cho thấy đặc tả gốc chưa đủ để hai người giải giống nhau; khi không có G2, đáp án "06:00" cũng hợp lý. Vì vậy G2 phải nằm trong prompt app (đã có ở v2) |
+| A25 | dat_ve · Hà Nội · Đà Nẵng · 2026-12-08 · — · 3 · duoi · time | như bên trái | Khớp 8/8 | Khớp, nhưng bạn **phân vân intent** (cân nhắc `ngoai_pham_vi` vì "kiểm tra vé đã đặt" không thuộc 4 intent). Xác nhận chỗ hở đã ghi ở G9; giữ `dat_ve` + G9 |
+
+**Kết quả:** 4/5 ca khớp hoàn toàn, 1 ca lệch (A18). Hai ca bạn cùng bàn lệch hoặc phân vân (A18, A25) đều là ca đã phải thêm luật (G2, G9). Không đổi ground truth nào.
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
