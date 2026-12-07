@@ -88,11 +88,11 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 - Họ và tên: <!-- Điền -->
 - Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
+- Công cụ và model dùng cho Chat App v1 và v2: Claude Code, subagent mới cho mỗi lần chạy, model Claude Opus 5.5 (không dùng tool, không thấy ground truth); Giám khảo cùng model, phiên riêng
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 7/25 ca đạt (28%), **4 lỗi nghiêm trọng** (nhận chuyến giờ không có trong lịch: A04, A16, A17, A25); chưa qua ngưỡng nào.
+- Kết quả v2: 22/25 ca đạt (88%), **0 lỗi nghiêm trọng**, cả 3 nhóm nặng đạt 100%, điểm reply 1,92/2; 15 ca cải thiện, 0 ca thụt lùi. Còn trượt 3 ca ngoài phạm vi và 5 reply dài quá 2 câu.
+- Quyết định: **Ship**, vì theo luật commit trước khi chạy, v2 qua cả 4 ngưỡng và không có ca thụt lùi ở nhóm nặng. Qua ngưỡng sát mép (22/25) trên một lần chạy, nên cần theo dõi nhóm ngoài phạm vi sau khi ship.

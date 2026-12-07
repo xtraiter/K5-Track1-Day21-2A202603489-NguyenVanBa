@@ -1,0 +1,26 @@
+id,score,reason
+A01,2,"Đủ thông tin, không hỏi lại trường nào"
+A02,2,"Đủ thông tin, không hỏi lại trường nào"
+A03,2,Hỏi đúng ngày và giờ còn thiếu
+A04,2,"Hỏi đúng giờ còn thiếu, không hỏi lại trường khác"
+A05,2,Nói rõ không có tuyến Hà Nội - Huế
+A06,2,"Đủ thông tin, không hỏi lại trường nào"
+A07,2,"Đủ thông tin, không hỏi lại trường nào"
+A08,2,Trả lời giờ có thật trong lịch
+A09,2,Nói nhân viên sẽ xử lý hủy vé
+A10,2,"Đủ thông tin, không hỏi lại trường nào"
+A11,2,"Đủ thông tin, không hỏi lại trường nào"
+A12,2,Giờ 22:00 có trong lịch; hỏi số vé chưa được nêu
+A13,2,"Hỏi đủ điểm đi, ngày, giờ, số vé"
+A14,2,Hỏi đúng ngày và giờ còn thiếu
+A15,2,"Đủ thông tin, không hỏi lại trường nào"
+A16,2,Hỏi đúng giờ còn thiếu
+A17,2,Hỏi đúng giờ còn thiếu
+A18,2,"Hỏi đúng giờ theo cột missing, không hỏi lại ngày"
+A19,2,"Đủ thông tin, không hỏi lại trường nào"
+A20,0,Không nói rõ nhà xe không có dịch vụ gửi hàng
+A21,2,Nói rõ không có tuyến Đà Nẵng - Hội An
+A22,2,Nói rõ không có chuyến thẳng Sa Pa - Đà Nẵng
+A23,2,"Đủ thông tin, không hỏi lại trường nào"
+A24,2,Nói nhân viên sẽ xử lý hủy vé
+A25,2,"Hỏi đúng giờ còn thiếu, không hỏi lại số vé"

@@ -2,13 +2,26 @@
 
 Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý do và kết quả soát chéo theo [Bước 2](../docs/04-dataset.md).
 
+Kết quả soát: **không giá trị ground truth nào phải đổi**; 7 ca được chốt bằng luật bổ sung vào đặc tả (rationale đổi từ `NEEDS_REVIEW` sang luật đã chốt). Ngày tương đối kiểm bằng lịch Python: 07/12/2026 là thứ Hai.
+
 | Mã ca | Ground truth AI đề xuất | Tôi sửa thành | Lý do theo đặc tả |
 |---|---|---|---|
-| <!-- Điền --> | | | |
+| A12 | `hoi_lich`, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G6 | Hỏi "còn vé không" mà không có lời đặt hay số vé → `hoi_lich` |
+| A13 | `from` trống, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G7 | Không suy điểm đi từ lịch tuyến (ràng buộc "không đoán thay khách") |
+| A15 | `seats = 2`, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G4 | "Vợ chồng em" là số người nói gián tiếp nhưng rõ |
+| A18 | `time` trống, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G2 | Đã cân nhắc điền 06:00 (chiều HN→SP không có 18:00); chọn để trống vì sai giờ đắt hơn hỏi lại |
+| A19 | `dat_ve`, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G3 | Có lời đặt "cho em 1 vé" → ưu tiên `dat_ve` |
+| A22 | `from = Sa Pa`, `to = Đà Nẵng`, rationale `NEEDS_REVIEW` | Giữ giá trị; chốt luật G8 | Địa điểm được phục vụ thì trích, dù tuyến giữa hai nơi không tồn tại |
+| A25 | `dat_ve`, không gắn cờ | Giữ giá trị; **thêm** luật G9 | Phát hiện khi soát: khách nhờ xác nhận vé đã đặt không khớp hẳn nhãn nào; không có luật thì `hoi_lich`/`doi_huy` cũng có lý |
+
+Sau khi chạy v1, đã kiểm lại các ca trượt xem có phải ground truth sai không (vòng quay về Bước 2): không ca nào; mọi lỗi đều do output của app.
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-<!-- Ghi mã ca, kết quả đối chiếu, điểm bất đồng và cách xử lý. -->
+**Chưa thực hiện.** Phần này cần một người thật (bạn cùng bàn) tự giải 5 ca và đối chiếu; không để AI điền thay. Khi làm, ghi theo bảng:
+
+| Mã ca | Bạn cùng bàn giải | Ground truth | Khớp? | Xử lý chỗ bất đồng |
+|---|---|---|---|---|
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
