@@ -84,6 +84,3 @@ Cả 4 ca critical có cùng một gốc (nhóm lỗi L1 dưới đây).
 
 `scripts/cham_ket_qua.py` (script của lớp) cho cùng độ chính xác từng trường và cùng cờ từ khóa (A06), xác nhận chéo phần exact match.
 
-**Kiểm Judge (C2):** nhãn tay 8 ca được chốt và lưu **trước** khi chạy Giám khảo (A03, A04, A08, A13, A14, A20, A22, A24; đủ 4 intent, có cả reply tốt lẫn hỏng). Khớp **8/8**. Chi tiết và phân bố ở mục "Kiểm tra Judge" trong `3-rubric.md`.
-
-Lưu ý về độ tin của nhãn tay: 8 nhãn này do Chat Trợ lý (Claude) chấm theo rubric, không phải học viên; xem `AI_SUPPORT_LOG.md`. Judge và Trợ lý là hai phiên riêng, Judge không thấy nhãn tay.
