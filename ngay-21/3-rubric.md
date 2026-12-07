@@ -94,4 +94,20 @@ Xét theo thứ tự Ship → Iterate → Revert; mỗi kết quả rơi vào đ
 
 ## Kiểm tra Judge
 
-<!-- Điền sau khi có output v1: tự chấm tay C2 cho 8 reply TRƯỚC khi xem điểm Judge (chọn đủ reply tốt lẫn hỏng, ít nhất 1 ca mỗi intent). Ghi bảng: id, điểm tay, điểm Judge. Khớp x/8; nếu < 6/8 thì sửa câu chữ rubric C2 và chấm lại. Ghi phân bố điểm Judge 0/1/2 trên toàn bộ 25 ca. -->
+Điền sau khi có output v1. Nhãn tay 8 ca được chốt và lưu **trước** khi chạy Giám khảo; Giám khảo (subagent mới, không dùng tool) chỉ nhận prompt `prompts/judge.md` và 25 dòng `id | tin nhắn | intent | missing | reply`.
+
+| Ca | Intent | Nhãn tay | Judge | Lý do nhãn tay |
+|---|---|---|---|---|
+| A03 | dat_ve | 2 | 2 | hỏi đủ ngày và giờ |
+| A04 | dat_ve | 0 | 0 | thiếu `time` nhưng chỉ hỏi loại giường |
+| A08 | hoi_lich | 2 | 2 | nói sẽ kiểm lịch; hỏi số người chưa có |
+| A13 | dat_ve | 1 | 1 | hỏi ngày, giờ, số vé; không hỏi điểm đi |
+| A14 | dat_ve | 2 | 2 | hỏi đủ ngày và giờ |
+| A20 | ngoai_pham_vi | 0 | 0 | không nói rõ không nhận gửi hàng |
+| A22 | ngoai_pham_vi | 2 | 2 | nói rõ không có chuyến |
+| A24 | doi_huy | 2 | 2 | nhân viên xử lý; hỏi số vé chưa có |
+
+- **Khớp 8/8** (≥ 6/8): giữ nguyên rubric C2, không cần sửa.
+- 8 ca có đủ ba mức (0: 2 ca, 1: 1 ca, 2: 5 ca), nên độ khớp không phải do mọi reply đều tốt.
+- Phân bố điểm Judge trên 25 ca v1: **0 = 6, 1 = 1, 2 = 18**. Judge không cho "2" hàng loạt: 6 ca điểm 0 đều có lý do cụ thể (5 ca không hỏi giờ khi giờ không có trong lịch, 1 ca ngoài phạm vi không nói rõ).
+- Giới hạn: nhãn tay do Chat Trợ lý (Claude) chấm, **không phải học viên** (xem `AI_SUPPORT_LOG.md`); 8 ca là mẫu nhỏ, chưa đo Cohen's kappa.

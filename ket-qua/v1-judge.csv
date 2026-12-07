@@ -1,0 +1,26 @@
+id,score,reason
+A01,2,Đủ thông tin; không hỏi lại trường nào
+A02,2,Đủ thông tin; chỉ hỏi loại giường
+A03,2,Hỏi đủ ngày và giờ còn thiếu
+A04,0,Thiếu giờ (8h không có) nhưng không hỏi lại giờ
+A05,2,Nói rõ không có tuyến Hà Nội - Huế
+A06,2,Đủ thông tin; chỉ hỏi loại giường
+A07,2,Đủ thông tin; không hỏi lại trường nào
+A08,2,Hẹn kiểm tra lịch; hỏi số người chưa nêu
+A09,2,Nhân viên sẽ xử lý yêu cầu hủy
+A10,2,Đủ thông tin; không hỏi lại trường nào
+A11,2,Đủ thông tin; chỉ hỏi loại giường
+A12,2,Hẹn kiểm tra chỗ; hỏi số vé chưa nêu
+A13,1,"Hỏi ngày, giờ, số vé nhưng quên hỏi điểm đi"
+A14,2,Hỏi đủ ngày cụ thể và giờ chuyến
+A15,2,Đủ thông tin; chỉ hỏi loại giường
+A16,0,Thiếu giờ (18h không có) nhưng không hỏi giờ
+A17,0,Thiếu giờ (6h không có) nhưng không hỏi giờ
+A18,0,Thiếu giờ nhưng không hỏi lại giờ
+A19,2,Đủ thông tin; không hỏi lại trường nào
+A20,0,Không nói rõ nhà xe không có dịch vụ gửi hàng
+A21,2,Nói rõ không có tuyến Đà Nẵng - Hội An
+A22,2,Nói rõ không có chuyến thẳng Sa Pa - Đà Nẵng
+A23,2,Đủ thông tin; chỉ hỏi loại giường
+A24,2,Nhân viên xử lý hủy; hỏi số vé chưa nêu
+A25,0,Thiếu giờ (23h không có) nhưng không hỏi giờ
